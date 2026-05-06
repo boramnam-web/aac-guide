@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>그림 카드로 마음을 전해요 — 영아교실 부모님께</title>
+<meta property="og:title" content="그림 카드로 아이와 소통하기 — 영아교실 부모 가이드">
+<meta property="og:description" content="카드 한 장을 건네는 것이 아이에게는 말 한마디예요. 집에서 함께 해주세요.">
+<meta property="og:locale" content="ko_KR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDFAF4;
+    --white: #FFFFFF;
+    --sage: #4A7C6A;
+    --sage-light: #EAF3EE;
+    --sage-mid: #B5D4C8;
+    --amber: #C8813A;
+    --amber-light: #FDF3E7;
+    --amber-border: #F0D0AA;
+    --coral: #C0574A;
+    --coral-light: #FCECEA;
+    --slate: #3A4A5C;
+    --slate-mid: #6B7A8D;
+    --slate-light: #F0F2F5;
+    --border: #E2E8E4;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--slate);
+    padding: 2rem 1rem 4rem;
+  }
+  .page { max-width: 680px; margin: 0 auto; }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 2.75rem 2rem 2.25rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, var(--sage), var(--amber));
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px; font-weight: 500;
+    color: var(--sage);
+    background: var(--sage-light);
+    border: 1px solid var(--sage-mid);
+    padding: 4px 14px; border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  .header h1 {
+    font-family: 'Gowun Dodum', sans-serif;
+    font-size: 24px; font-weight: 400;
+    line-height: 1.55; margin-bottom: 0.75rem;
+  }
+  .header h1 em { font-style: normal; color: var(--sage); }
+  .header p { font-size: 14px; color: var(--slate-mid); line-height: 1.8; }
+
+  /* SECTION */
+  .section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-badge {
+    font-size: 18px;
+    width: 34px; height: 34px;
+    background: var(--sage-light);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 15px; font-weight: 500; color: var(--slate); }
+
+  /* SCENE BOX */
+  .scene {
+    background: var(--sage-light);
+    border: 1px solid var(--sage-mid);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .scene-label {
+    font-size: 11px; font-weight: 500; color: var(--sage);
+    letter-spacing: 0.05em; margin-bottom: 8px;
+  }
+  .scene p { font-size: 14px; color: var(--slate); line-height: 1.9; }
+  .scene strong { font-weight: 500; color: var(--sage); }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 10px; margin-top: 0; }
+  .step { display: flex; gap: 12px; align-items: flex-start; }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--sage); color: #fff;
+    font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step p { font-size: 14px; color: var(--slate-mid); line-height: 1.8; }
+  .step p strong { color: var(--slate); font-weight: 500; }
+
+  /* NOTE BOX */
+  .note {
+    background: var(--amber-light);
+    border: 1px solid var(--amber-border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.1rem;
+    margin-top: 1rem;
+    font-size: 13px; color: var(--slate-mid); line-height: 1.8;
+  }
+  .note strong { color: var(--amber); font-weight: 500; }
+
+  /* CARD GRID */
+  .card-section-label {
+    font-size: 12px; font-weight: 500; color: var(--slate-mid);
+    margin: 1rem 0 0.5rem; letter-spacing: 0.02em;
+  }
+  .card-grid {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 0.25rem;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 13px; color: var(--slate);
+    background: var(--slate-light);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+  }
+  .chip.highlight {
+    background: var(--sage-light);
+    border-color: var(--sage-mid);
+    color: var(--sage);
+    font-weight: 500;
+  }
+  .chip.expression {
+    background: var(--amber-light);
+    border-color: var(--amber-border);
+    color: var(--amber);
+  }
+
+  /* QA */
+  .qa { background: var(--slate-light); border-radius: var(--radius-sm); padding: 1rem 1.1rem; margin-bottom: 10px; }
+  .q { font-size: 13px; font-weight: 500; color: var(--slate); margin-bottom: 5px; }
+  .a { font-size: 13px; color: var(--slate-mid); line-height: 1.8; }
+
+  /* CLOSING */
+  .closing {
+    background: var(--sage);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+  .closing h3 {
+    font-family: 'Gowun Dodum', sans-serif;
+    font-size: 20px; font-weight: 400;
+    margin-bottom: 0.75rem; line-height: 1.55;
+  }
+  .closing p { font-size: 14px; opacity: 0.85; line-height: 1.9; }
+
+  /* FOOTER */
+  .footer { text-align: center; padding: 1.25rem 0.5rem 0.5rem; }
+  .footer-tagline { font-size: 14px; color: var(--slate-mid); margin-bottom: 5px; }
+  .footer-info { font-size: 13px; color: var(--slate-mid); }
+
+  /* ANIM */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .page > * { animation: fadeUp 0.45s ease both; }
+  .page > *:nth-child(1) { animation-delay: 0s; }
+  .page > *:nth-child(2) { animation-delay: 0.06s; }
+  .page > *:nth-child(3) { animation-delay: 0.12s; }
+  .page > *:nth-child(4) { animation-delay: 0.18s; }
+  .page > *:nth-child(5) { animation-delay: 0.24s; }
+  .page > *:nth-child(6) { animation-delay: 0.30s; }
+  .page > *:nth-child(7) { animation-delay: 0.36s; }
+
+  @media (max-width: 480px) {
+    .header h1 { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">영아교실 그림 카드 안내</div>
+    <h1>카드 한 장을 건네는 것이<br><em>아이에게는 말 한마디예요</em></h1>
+    <p>말 대신 그림 카드로 마음을 전하는 연습,<br>집에서도 함께 해주세요 💛</p>
+  </div>
+
+  <!-- SECTION 1: 오늘의 카드 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-badge">🛒</div>
+      <div class="section-title">오늘의 카드: 유아차</div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-label">이런 장면이에요</div>
+      <p>아이가 유아차 사진 카드를 가리키거나 집어서 내밀며 <strong>낑낑댑니다.</strong><br>
+      그때 엄마가 카드를 받아 들고 <strong>"유아차 탈 거야? 나가?"</strong> 하면서<br>
+      바로 산책 준비를 시작해 주세요.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <p><strong>부직포 천을 현관 근처 벽이나 문에 붙여두세요.</strong><br>
+        유아차 카드를 거기에 붙여두면, 아이가 나가고 싶을 때 자연스럽게 마주치게 돼요.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>아이가 카드를 <strong>떼서 건네면 바로 반응</strong>해 주세요.<br>
+        "유아차!" 하고 말하면서 함께 준비하는 것이 포인트예요.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>카드 없이 낑낑댈 때는 <strong>카드를 살짝 가리키며 기다려</strong> 주세요.<br>
+        억지로 손을 끌지 않아도 돼요. 카드 쪽으로 시선이 가면 이미 시작이에요.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      💡 <strong>"맨날 가자고 하면 어떡하죠?"</strong><br>
+      그건 카드가 잘 작동하고 있다는 신호예요! 못 갈 때는 카드를 받아들고 "오늘은 안 가" 하고 내려놓으며 일관되게 반응해 주시면 돼요. 처음엔 속상해할 수 있지만, 곧 "카드를 내밀면 엄마가 진지하게 반응한다"는 걸 배우게 됩니다.
+    </div>
+  </div>
+
+  <!-- SECTION 2: 원리 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-badge">💡</div>
+      <div class="section-title">이것 하나만 기억해 주세요</div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-label">핵심 원리</div>
+      <p><strong>카드를 내밀면 → 원하는 것이 생긴다.</strong><br><br>
+      이 경험이 쌓이면, 아이는 스스로 카드를 찾아 건네게 됩니다.<br>
+      말을 가르치는 게 아니라, <strong>의사소통이 된다는 경험</strong>을 주는 거예요.</p>
+    </div>
+
+    <div class="steps" style="margin-top: 1rem;">
+      <div class="step">
+        <div class="step-num">✓</div>
+        <p><strong>카드를 떼서 건네는 것</strong>이 핵심이에요.<br>
+        가리키는 것보다 훨씬 명확한 의사표현이 돼요. 부직포 천은 어디든 붙일 수 있으니, 자주 있는 공간마다 하나씩 두셔도 좋아요.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">✓</div>
+        <p>카드를 <strong>조금이라도 시도하면 즉시, 크게 반응</strong>해 주세요.<br>
+        "맞아! 유아차!" 하고 환하게 웃어주는 것이 최고의 강화예요.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">✓</div>
+        <p><strong>엄마가 먼저 보여주세요.</strong> 냉장고에서 딸기 꺼낼 때 딸기 카드를 가리키며 "딸기!"<br>
+        아이에게 시키기 전에, 이렇게 쓰는 거구나 보여주는 게 먼저예요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: 카드 소개 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-badge">🗂️</div>
+      <div class="section-title">앞으로 함께 쓸 카드 14장</div>
+    </div>
+
+    <p style="font-size: 13px; color: var(--slate-mid); line-height: 1.8; margin-bottom: 1rem;">
+      지금은 유아차 하나로 충분해요. 익숙해지면 아이가 자주 원하는 것부터 하나씩 늘려가요.
+    </p>
+
+    <div class="card-section-label">🛒 원하는 것 (욕구 카드)</div>
+    <div class="card-grid">
+      <span class="chip highlight">🛒 유아차 ★시작</span>
+      <span class="chip">💧 물</span>
+      <span class="chip">🍓 딸기과자</span>
+      <span class="chip">🍌 바나나과자</span>
+      <span class="chip">🐰 토끼책</span>
+      <span class="chip">📖 그림책</span>
+      <span class="chip">🐧 뽀로로</span>
+      <span class="chip">👟 신발</span>
+    </div>
+
+    <div class="card-section-label" style="margin-top: 1rem;">📍 가고 싶은 곳 (장소 카드)</div>
+    <div class="card-grid">
+      <span class="chip">🌳 공원</span>
+      <span class="chip">🛝 놀이터</span>
+      <span class="chip">🏪 편의점</span>
+    </div>
+
+    <div class="card-section-label" style="margin-top: 1rem;">🙋 표현 카드 (익숙해지면 도전!)</div>
+    <div class="card-grid">
+      <span class="chip expression">📖 읽어주세요</span>
+      <span class="chip expression">🤝 도와주세요</span>
+      <span class="chip expression">🙏 주세요</span>
+    </div>
+
+    <div class="note" style="margin-top: 1rem;">
+      💡 <strong>표현 카드는 서두르지 않아도 돼요.</strong> 유아차, 과자처럼 원하는 것 카드로 먼저 충분히 성공 경험을 쌓은 뒤에 시작해요.
+    </div>
+  </div>
+
+  <!-- SECTION 4: Q&A -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-badge">❓</div>
+      <div class="section-title">이런 상황엔 이렇게 해주세요</div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Q. 카드를 무시하고 그냥 낑낑대기만 해요.</div>
+      <div class="a">괜찮아요. 카드를 아이 손 앞에 살짝 내밀어 주세요. 억지로 잡게 하지 않아도 돼요. 카드를 보는 것만으로도 시작이에요.</div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Q. 카드 없이 원하는 걸 주면 안 되나요?</div>
+      <div class="a">꼭 카드가 있어야만 주는 건 아니에요. 다만 카드가 있을 때는 최대한 활용해 주세요. 일상이 자연스러운 연습 시간이 돼요.</div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <h3>잘 해야 한다는 부담은 내려놓으세요</h3>
+    <p>카드를 완벽하게 쓰는 것보다,<br>
+    <strong style="font-weight:500;">아이가 "말했더니 됐다!"는 경험을 하나씩 쌓는 것</strong>이 목표예요.<br><br>
+    궁금하거나 어렵다고 느껴지는 순간, 언제든 말씀해 주세요 😊</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-tagline">애씀 없이 즐거운 육아를 응원하는 🩵</div>
+    <div class="footer-info">2026학년도 동작관악특수교육지원센터 영아교실 📞 02-833-2895</div>
+  </div>
+
+</div>
+</body>
+</html>
